@@ -1,0 +1,131 @@
+================================================================================
+EXPLANATION REPORT
+================================================================================
+
+Explaining: HasAttribute(Constant(PersonB), Constant(Eligibility), Constant(Eligible))
+--------------------------------------------------------------------------------
+✓ HasAttribute(Constant(PersonB), Constant(Eligibility), Constant(Eligible))
+  → Rule: HasAttribute(Variable(p), Constant(EnrollmentStatus), Constant(HalfTime)) => HasAttribute(Variable(p), Constant(Eligibility), Constant(Eligible))
+  → Bindings: {'p_1': 'Constant(PersonB)'}
+  → Derived in Cycle 1 from:
+    - HasAttribute(Variable(p_18), Constant(EnrollmentStatus), Constant(HalfTime))
+
+Explaining: HasAttribute(Constant(PersonA), Constant(Eligibility), Constant(Eligible))
+--------------------------------------------------------------------------------
+✓ HasAttribute(Constant(PersonA), Constant(Eligibility), Constant(Eligible))
+  → Rule: HasAttribute(Variable(p), Constant(EnrollmentStatus), Constant(FullTime)) => HasAttribute(Variable(p), Constant(Eligibility), Constant(Eligible))
+  → Bindings: {'p_2': 'Constant(PersonA)'}
+  → Derived in Cycle 1 from:
+    - HasAttribute(Variable(p_19), Constant(EnrollmentStatus), Constant(FullTime))
+
+Explaining: HasDecision(Constant(PersonC), Constant(Decline))
+--------------------------------------------------------------------------------
+✓ HasDecision(Constant(PersonC), Constant(Decline))
+  → Rule: HasAttribute(Variable(p), Constant(EnrollmentStatus), Constant(NotEnrolled)) => HasDecision(Variable(p), Constant(Decline))
+  → Bindings: {'p_3': 'Constant(PersonC)'}
+  → Derived in Cycle 1 from:
+    - HasAttribute(Variable(p_20), Constant(EnrollmentStatus), Constant(NotEnrolled))
+
+Explaining: HasAttribute(Constant(PersonA), Constant(CreditTier), Constant(Strong))
+--------------------------------------------------------------------------------
+✓ HasAttribute(Constant(PersonA), Constant(CreditTier), Constant(Strong))
+  → Rule: HasAttribute(Variable(p), Constant(FICO), Variable(f)) && TestGreaterEq(Variable(f), Constant(720)) => HasAttribute(Variable(p), Constant(CreditTier), Constant(Strong))
+  → Bindings: {'p_5': 'Constant(PersonA)', 'f_5': 'Constant(740)'}
+  → Derived in Cycle 1 from:
+    - HasAttribute(Variable(p_21), Constant(FICO), Variable(f_21))
+
+Explaining: HasAttribute(Constant(PersonC), Constant(CreditTier), Constant(Weak))
+--------------------------------------------------------------------------------
+✓ HasAttribute(Constant(PersonC), Constant(CreditTier), Constant(Weak))
+  → Rule: HasAttribute(Variable(p), Constant(FICO), Variable(f)) && TestLess(Variable(f), Constant(640)) => HasAttribute(Variable(p), Constant(CreditTier), Constant(Weak))
+  → Bindings: {'p_6': 'Constant(PersonC)', 'f_6': 'Constant(590)'}
+  → Derived in Cycle 1 from:
+    - HasAttribute(Variable(p_22), Constant(FICO), Variable(f_22))
+
+Explaining: HasAttribute(Constant(PersonB), Constant(CreditTier), Constant(Fair))
+--------------------------------------------------------------------------------
+✓ HasAttribute(Constant(PersonB), Constant(CreditTier), Constant(Fair))
+  → Rule: HasAttribute(Variable(p), Constant(FICO), Variable(f)) && TestGreaterEq(Variable(f), Constant(640)) && TestLess(Variable(f), Constant(720)) => HasAttribute(Variable(p), Constant(CreditTier), Constant(Fair))
+  → Bindings: {'p_7': 'Constant(PersonB)', 'f_7': 'Constant(660)'}
+  → Derived in Cycle 1 from:
+    - HasAttribute(Variable(p_23), Constant(FICO), Variable(f_23))
+
+Explaining: HasAttribute(Constant(PersonA), Constant(RepaymentCapacity), Constant(Good))
+--------------------------------------------------------------------------------
+✓ HasAttribute(Constant(PersonA), Constant(RepaymentCapacity), Constant(Good))
+  → Rule: HasAttribute(Variable(p), Constant(DTI), Variable(d)) && TestLess(Variable(d), Constant(30)) => HasAttribute(Variable(p), Constant(RepaymentCapacity), Constant(Good))
+  → Bindings: {'p_8': 'Constant(PersonA)', 'd_8': 'Constant(20)'}
+  → Derived in Cycle 1 from:
+    - HasAttribute(Variable(p_24), Constant(DTI), Variable(d_24))
+
+Explaining: HasAttribute(Constant(PersonC), Constant(RepaymentCapacity), Constant(Limited))
+--------------------------------------------------------------------------------
+✓ HasAttribute(Constant(PersonC), Constant(RepaymentCapacity), Constant(Limited))
+  → Rule: HasAttribute(Variable(p), Constant(DTI), Variable(d)) && TestGreater(Variable(d), Constant(45)) => HasAttribute(Variable(p), Constant(RepaymentCapacity), Constant(Limited))
+  → Bindings: {'p_9': 'Constant(PersonC)', 'd_9': 'Constant(55)'}
+  → Derived in Cycle 1 from:
+    - HasAttribute(Variable(p_25), Constant(DTI), Variable(d_25))
+
+Explaining: HasAttribute(Constant(PersonB), Constant(RepaymentCapacity), Constant(Moderate))
+--------------------------------------------------------------------------------
+✓ HasAttribute(Constant(PersonB), Constant(RepaymentCapacity), Constant(Moderate))
+  → Rule: HasAttribute(Variable(p), Constant(DTI), Variable(d)) && TestGreaterEq(Variable(d), Constant(30)) && TestLessEq(Variable(d), Constant(45)) => HasAttribute(Variable(p), Constant(RepaymentCapacity), Constant(Moderate))
+  → Bindings: {'p_10': 'Constant(PersonB)', 'd_10': 'Constant(38)'}
+  → Derived in Cycle 1 from:
+    - HasAttribute(Variable(p_26), Constant(DTI), Variable(d_26))
+
+Explaining: HasAttribute(Constant(PersonC), Constant(RiskLevel), Constant(High))
+--------------------------------------------------------------------------------
+✓ HasAttribute(Constant(PersonC), Constant(RiskLevel), Constant(High))
+  → Rule: HasAttribute(Variable(p), Constant(Delinquency), Constant(RecentSerious)) => HasAttribute(Variable(p), Constant(RiskLevel), Constant(High))
+  → Bindings: {'p_11': 'Constant(PersonC)'}
+  → Derived in Cycle 1 from:
+    - HasAttribute(Variable(p_27), Constant(Delinquency), Constant(RecentSerious))
+
+Explaining: HasAttribute(Constant(PersonA), Constant(RiskLevel), Constant(Low))
+--------------------------------------------------------------------------------
+✓ HasAttribute(Constant(PersonA), Constant(RiskLevel), Constant(Low))
+  → Rule: HasAttribute(Variable(p), Constant(Delinquencies), Constant(None)) => HasAttribute(Variable(p), Constant(RiskLevel), Constant(Low))
+  → Bindings: {'p_12': 'Constant(PersonA)'}
+  → Derived in Cycle 1 from:
+    - HasAttribute(Variable(p_28), Constant(Delinquencies), Constant(None))
+
+Explaining: HasDecision(Constant(PersonA), Constant(ApproveStandard))
+--------------------------------------------------------------------------------
+✓ HasDecision(Constant(PersonA), Constant(ApproveStandard))
+  → Rule: HasAttribute(Variable(p), Constant(Eligibility), Constant(Eligible)) && HasAttribute(Variable(p), Constant(CreditTier), Constant(Strong)) && HasAttribute(Variable(p), Constant(RepaymentCapacity), Constant(Good)) => HasDecision(Variable(p), Constant(ApproveStandard))
+  → Bindings: {'p_41': 'Constant(PersonA)'}
+  → Derived in Cycle 2 from:
+    - HasAttribute(Variable(p_46), Constant(Eligibility), Constant(Eligible))
+    - HasAttribute(Variable(p_46), Constant(CreditTier), Constant(Strong))
+    - HasAttribute(Variable(p_46), Constant(RepaymentCapacity), Constant(Good))
+
+Explaining: HasDecision(Constant(PersonB), Constant(RequireCosigner))
+--------------------------------------------------------------------------------
+✓ HasDecision(Constant(PersonB), Constant(RequireCosigner))
+  → Rule: HasAttribute(Variable(p), Constant(CreditHistory), Constant(Thin)) && HasAttribute(Variable(p), Constant(Eligibility), Constant(Eligible)) => HasDecision(Variable(p), Constant(RequireCosigner))
+  → Bindings: {'p_42': 'Constant(PersonB)'}
+  → Derived in Cycle 2 from:
+    - HasAttribute(Variable(p_47), Constant(CreditHistory), Constant(Thin))
+    - HasAttribute(Variable(p_47), Constant(Eligibility), Constant(Eligible))
+
+Explaining: HasDecision(Constant(PersonB), Constant(ApproveWithCosigner))
+--------------------------------------------------------------------------------
+✓ HasDecision(Constant(PersonB), Constant(ApproveWithCosigner))
+  → Rule: HasAttribute(Variable(p), Constant(Eligibility), Constant(Eligible)) && HasAttribute(Variable(p), Constant(Cosigner), Constant(Strong)) => HasDecision(Variable(p), Constant(ApproveWithCosigner))
+  → Bindings: {'p_43': 'Constant(PersonB)'}
+  → Derived in Cycle 2 from:
+    - HasAttribute(Variable(p_48), Constant(Eligibility), Constant(Eligible))
+    - HasAttribute(Variable(p_48), Constant(Cosigner), Constant(Strong))
+
+Explaining: HasDecision(Constant(PersonB), Constant(ManualReview))
+--------------------------------------------------------------------------------
+✓ HasDecision(Constant(PersonB), Constant(ManualReview))
+  → Rule: HasAttribute(Variable(p), Constant(Eligibility), Constant(Eligible)) && HasAttribute(Variable(p), Constant(CreditTier), Constant(Fair)) && HasAttribute(Variable(p), Constant(RepaymentCapacity), Constant(Moderate)) => HasDecision(Variable(p), Constant(ManualReview))
+  → Bindings: {'p_45': 'Constant(PersonB)'}
+  → Derived in Cycle 2 from:
+    - HasAttribute(Variable(p_49), Constant(Eligibility), Constant(Eligible))
+    - HasAttribute(Variable(p_49), Constant(CreditTier), Constant(Fair))
+    - HasAttribute(Variable(p_49), Constant(RepaymentCapacity), Constant(Moderate))
+
+================================================================================

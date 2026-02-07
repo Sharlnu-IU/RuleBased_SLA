@@ -1,0 +1,176 @@
+================================================================================
+OUTPUT 2: EXPLANATION COMPONENT TRACE
+Trace showing the function of the explanation component
+================================================================================
+
+# PART 2: EXPLANATION COMPONENT
+# OUTPUT 2: EXPLANATION COMPONENT TRACE
+################################################################################
+
+================================================================================
+ EXPLANATION COMPONENT DEMONSTRATION
+================================================================================
+
+This section demonstrates how the system explains its decisions by
+tracing back through the rules and facts that led to each conclusion.
+
+
+--------------------------------------------------------------------------------
+ Explaining Decisions for PersonA
+--------------------------------------------------------------------------------
+
+======================================================================
+DECISION: ApproveStandard
+======================================================================
+
+Tracing how this decision was reached...
+
+✓ CONCLUSION: HasDecision(Constant(PersonA), Constant(ApproveStandard))
+  ├─ Applied Rule: HasAttribute(Variable(p), Constant(Eligibility), Constant(Eligible)) && HasAttribute(Variable(p), Constant(CreditTier), Constant(Strong)) && HasAttribute(Variable(p), Constant(RepaymentCapacity), Constant(Good)) => HasDecision(Variable(p), Constant(ApproveStandard))
+  ├─ Derived in: Cycle 2
+  ├─ Variable bindings: {'p_41': 'Constant(PersonA)'}
+  └─ Required these antecedents to be true:
+
+     ├─ HasAttribute(Variable(p_46), Constant(Eligibility), Constant(Eligible))
+
+     ├─ HasAttribute(Variable(p_46), Constant(CreditTier), Constant(Strong))
+
+     └─ HasAttribute(Variable(p_46), Constant(RepaymentCapacity), Constant(Good))
+
+
+
+--------------------------------------------------------------------------------
+ Explaining Decisions for PersonB
+--------------------------------------------------------------------------------
+
+======================================================================
+DECISION: RequireCosigner
+======================================================================
+
+Tracing how this decision was reached...
+
+✓ CONCLUSION: HasDecision(Constant(PersonB), Constant(RequireCosigner))
+  ├─ Applied Rule: HasAttribute(Variable(p), Constant(CreditHistory), Constant(Thin)) && HasAttribute(Variable(p), Constant(Eligibility), Constant(Eligible)) => HasDecision(Variable(p), Constant(RequireCosigner))
+  ├─ Derived in: Cycle 2
+  ├─ Variable bindings: {'p_42': 'Constant(PersonB)'}
+  └─ Required these antecedents to be true:
+
+     ├─ HasAttribute(Variable(p_47), Constant(CreditHistory), Constant(Thin))
+
+     └─ HasAttribute(Variable(p_47), Constant(Eligibility), Constant(Eligible))
+
+
+======================================================================
+DECISION: ApproveWithCosigner
+======================================================================
+
+Tracing how this decision was reached...
+
+✓ CONCLUSION: HasDecision(Constant(PersonB), Constant(ApproveWithCosigner))
+  ├─ Applied Rule: HasAttribute(Variable(p), Constant(Eligibility), Constant(Eligible)) && HasAttribute(Variable(p), Constant(Cosigner), Constant(Strong)) => HasDecision(Variable(p), Constant(ApproveWithCosigner))
+  ├─ Derived in: Cycle 2
+  ├─ Variable bindings: {'p_43': 'Constant(PersonB)'}
+  └─ Required these antecedents to be true:
+
+     ├─ HasAttribute(Variable(p_48), Constant(Eligibility), Constant(Eligible))
+
+     └─ HasAttribute(Variable(p_48), Constant(Cosigner), Constant(Strong))
+
+
+======================================================================
+DECISION: ManualReview
+======================================================================
+
+Tracing how this decision was reached...
+
+✓ CONCLUSION: HasDecision(Constant(PersonB), Constant(ManualReview))
+  ├─ Applied Rule: HasAttribute(Variable(p), Constant(Eligibility), Constant(Eligible)) && HasAttribute(Variable(p), Constant(CreditTier), Constant(Fair)) && HasAttribute(Variable(p), Constant(RepaymentCapacity), Constant(Moderate)) => HasDecision(Variable(p), Constant(ManualReview))
+  ├─ Derived in: Cycle 2
+  ├─ Variable bindings: {'p_45': 'Constant(PersonB)'}
+  └─ Required these antecedents to be true:
+
+     ├─ HasAttribute(Variable(p_49), Constant(Eligibility), Constant(Eligible))
+
+     ├─ HasAttribute(Variable(p_49), Constant(CreditTier), Constant(Fair))
+
+     └─ HasAttribute(Variable(p_49), Constant(RepaymentCapacity), Constant(Moderate))
+
+
+
+--------------------------------------------------------------------------------
+ Explaining Decisions for PersonC
+--------------------------------------------------------------------------------
+
+======================================================================
+DECISION: Decline
+======================================================================
+
+Tracing how this decision was reached...
+
+✓ CONCLUSION: HasDecision(Constant(PersonC), Constant(Decline))
+  ├─ Applied Rule: HasAttribute(Variable(p), Constant(EnrollmentStatus), Constant(NotEnrolled)) => HasDecision(Variable(p), Constant(Decline))
+  ├─ Derived in: Cycle 1
+  ├─ Variable bindings: {'p_3': 'Constant(PersonC)'}
+  └─ Required these antecedents to be true:
+
+     └─ HasAttribute(Variable(p_20), Constant(EnrollmentStatus), Constant(NotEnrolled))
+
+
+
+================================================================================
+ DETAILED EXPLANATION EXAMPLE
+================================================================================
+
+Detailed walkthrough showing complete derivation chain for PersonA:
+
+======================================================================
+QUESTION: Why was PersonA approved with standard terms?
+======================================================================
+
+ANSWER: PersonA was approved because Rule 13 was satisfied.
+
+Rule 13 states:
+  IF a person is Eligible
+  AND has Strong credit tier
+  AND has Good repayment capacity
+  THEN approve with standard terms
+
+Let's verify each condition:
+
+1. Is PersonA Eligible?
+   ✓ YES
+   - PersonA has EnrollmentStatus = FullTime (initial fact)
+   - Rule 2 states: FullTime enrollment => Eligible
+   - Therefore, PersonA is Eligible (derived in Cycle 1)
+
+2. Does PersonA have Strong credit tier?
+   ✓ YES
+   - PersonA has FICO = 740 (initial fact)
+   - Rule 5 states: FICO >= 720 => Strong credit tier
+   - Test: 740 >= 720? TRUE
+   - Therefore, PersonA has Strong credit (derived in Cycle 1)
+
+3. Does PersonA have Good repayment capacity?
+   ✓ YES
+   - PersonA has DTI = 20 (initial fact)
+   - Rule 8 states: DTI < 30 => Good repayment capacity
+   - Test: 20 < 30? TRUE
+   - Therefore, PersonA has Good capacity (derived in Cycle 1)
+
+CONCLUSION:
+  All three conditions are satisfied:
+  ✓ Eligible (from FullTime enrollment)
+  ✓ Strong credit (from FICO 740 >= 720)
+  ✓ Good capacity (from DTI 20 < 30)
+
+  Therefore, Rule 13 fires in Cycle 2 and produces:
+  → HasDecision(PersonA, ApproveStandard)
+
+======================================================================
+
+This demonstrates the explanation component's ability to trace
+backwards from a conclusion to the original facts that support it.
+======================================================================
+
+
+################################################################################

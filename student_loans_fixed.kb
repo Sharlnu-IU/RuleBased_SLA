@@ -1,0 +1,133 @@
+% =============================================================================
+% STUDENT LOAN APPROVAL KNOWLEDGE BASE
+% =============================================================================
+%
+% This knowledge base encodes rules for US private student loan approval.
+% It includes eligibility requirements, credit assessment, and approval logic.
+%
+% Domain: Student loan approval for private lenders
+% Task: Classification and decision support
+%
+% Format:
+%   Facts: Predicate(Constant, Constant, ...)
+%   Rules: Antecedent1(x, y) && Antecedent2(y, z) => Consequent(x, z)
+%
+% Special Predicates:
+%   HasAttribute(person, attribute, value) - Assigns an attribute to a person
+%   TestGreater(var, value) - Tests if var > value
+%   TestLess(var, value) - Tests if var < value
+%   TestGreaterEq(var, value) - Tests if var >= value
+%   TestLessEq(var, value) - Tests if var <= value
+%
+% Note: Constants start with uppercase, variables with lowercase
+%
+% =============================================================================
+
+% =============================================================================
+% SCENARIO A: Strong Applicant (Expected: Approve Standard)
+% =============================================================================
+% Person A is a 20-year-old full-time undergraduate with excellent credit
+
+HasAttribute(PersonA, EnrollmentStatus, FullTime)
+HasAttribute(PersonA, AccreditedSchool, Yes)
+HasAttribute(PersonA, FICO, 740)
+HasAttribute(PersonA, DTI, 20)
+HasAttribute(PersonA, Delinquencies, None)
+HasAttribute(PersonA, EmploymentYears, 2)
+HasAttribute(PersonA, LoanAmount, WithinCOA)
+
+% =============================================================================
+% SCENARIO B: Borderline Applicant (Expected: Require Cosigner)
+% =============================================================================
+% Person B is a 19-year-old half-time student with thin credit file
+
+HasAttribute(PersonB, EnrollmentStatus, HalfTime)
+HasAttribute(PersonB, AccreditedSchool, Yes)
+HasAttribute(PersonB, FICO, 660)
+HasAttribute(PersonB, DTI, 38)
+HasAttribute(PersonB, CreditHistory, Thin)
+HasAttribute(PersonB, Cosigner, Strong)
+
+% =============================================================================
+% SCENARIO C: High-Risk Applicant (Expected: Decline)
+% =============================================================================
+% Person C is not enrolled and has poor credit indicators
+
+HasAttribute(PersonC, EnrollmentStatus, NotEnrolled)
+HasAttribute(PersonC, FICO, 590)
+HasAttribute(PersonC, DTI, 55)
+HasAttribute(PersonC, Delinquency, RecentSerious)
+HasAttribute(PersonC, LoanAmount, NearCOAMax)
+
+% =============================================================================
+% ELIGIBILITY RULES
+% =============================================================================
+
+% Rule 1: Enrollment check - students must be enrolled at least half-time
+HasAttribute(p, EnrollmentStatus, HalfTime) => HasAttribute(p, Eligibility, Eligible)
+HasAttribute(p, EnrollmentStatus, FullTime) => HasAttribute(p, Eligibility, Eligible)
+
+% Rule 2: Not enrolled means decline
+HasAttribute(p, EnrollmentStatus, NotEnrolled) => HasDecision(p, Decline)
+
+% Rule 3: Loan amount over cost of attendance means decline or reduce
+HasAttribute(p, LoanAmount, OverCOA) => HasDecision(p, DeclineOrReduce)
+
+% =============================================================================
+% CREDIT ASSESSMENT RULES
+% =============================================================================
+
+% Rule 4: Strong credit tier (FICO >= 720)
+HasAttribute(p, FICO, f) && TestGreaterEq(f, 720) => HasAttribute(p, CreditTier, Strong)
+
+% Rule 5: Weak credit tier (FICO < 640)
+HasAttribute(p, FICO, f) && TestLess(f, 640) => HasAttribute(p, CreditTier, Weak)
+
+% Rule 6: Fair credit tier (640 <= FICO < 720)
+HasAttribute(p, FICO, f) && TestGreaterEq(f, 640) && TestLess(f, 720) => HasAttribute(p, CreditTier, Fair)
+
+% =============================================================================
+% REPAYMENT CAPACITY RULES (DTI - Debt-to-Income)
+% =============================================================================
+
+% Rule 7: Good repayment capacity (DTI < 30%)
+HasAttribute(p, DTI, d) && TestLess(d, 30) => HasAttribute(p, RepaymentCapacity, Good)
+
+% Rule 8: Limited repayment capacity (DTI > 45%)
+HasAttribute(p, DTI, d) && TestGreater(d, 45) => HasAttribute(p, RepaymentCapacity, Limited)
+
+% Rule 9: Moderate repayment capacity (30% <= DTI <= 45%)
+HasAttribute(p, DTI, d) && TestGreaterEq(d, 30) && TestLessEq(d, 45) => HasAttribute(p, RepaymentCapacity, Moderate)
+
+% =============================================================================
+% RISK ASSESSMENT RULES
+% =============================================================================
+
+% Rule 10: Recent serious delinquency indicates high risk
+HasAttribute(p, Delinquency, RecentSerious) => HasAttribute(p, RiskLevel, High)
+
+% Rule 11: No delinquencies indicates low risk
+HasAttribute(p, Delinquencies, None) => HasAttribute(p, RiskLevel, Low)
+
+% =============================================================================
+% APPROVAL DECISION RULES
+% =============================================================================
+
+% Rule 12: Approve standard - eligible with strong credit and good repayment capacity
+HasAttribute(p, Eligibility, Eligible) && HasAttribute(p, CreditTier, Strong) && HasAttribute(p, RepaymentCapacity, Good) => HasDecision(p, ApproveStandard)
+
+% Rule 13: Thin credit file with eligibility requires cosigner
+HasAttribute(p, CreditHistory, Thin) && HasAttribute(p, Eligibility, Eligible) => HasDecision(p, RequireCosigner)
+
+% Rule 14: Approve with cosigner - eligible with strong cosigner
+HasAttribute(p, Eligibility, Eligible) && HasAttribute(p, Cosigner, Strong) => HasDecision(p, ApproveWithCosigner)
+
+% Rule 15: Decline - high risk with weak credit
+HasAttribute(p, RiskLevel, High) && HasAttribute(p, CreditTier, Weak) => HasDecision(p, Decline)
+
+% Rule 16: Manual review - eligible with fair credit and moderate capacity
+HasAttribute(p, Eligibility, Eligible) && HasAttribute(p, CreditTier, Fair) && HasAttribute(p, RepaymentCapacity, Moderate) => HasDecision(p, ManualReview)
+
+% =============================================================================
+% END OF KNOWLEDGE BASE
+% =============================================================================

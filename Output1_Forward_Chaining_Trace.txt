@@ -1,0 +1,127 @@
+================================================================================
+OUTPUT 1: FORWARD CHAINING TRACE
+Trace of the system running with rules on facts
+================================================================================
+
+# PART 1: MAIN EXECUTION WITH RULE ORDER STRATEGY
+# OUTPUT 1: FORWARD CHAINING TRACE
+################################################################################
+
+================================================================================
+ STUDENT LOAN APPROVAL SYSTEM
+================================================================================
+Knowledge Base: C:\Users\sharu\Downloads\Knowledge Based AI\HW2\Claude\VS CODE\Student Loan RBS\student_loans_fixed.kb
+Conflict Resolution Strategy: rule_order
+
+Successfully loaded Knowledge Base:
+  - 18 initial facts
+  - 17 rules
+
+================================================================================
+ FORWARD CHAINING EXECUTION
+================================================================================
+Starting Forward Chaining with rule_order conflict resolution...
+Strategy: rule_order
+
+--- Cycle 1 ---
+  Derived: HasAttribute(Constant(PersonB), Constant(Eligibility), Constant(Eligible))
+  Derived: HasAttribute(Constant(PersonA), Constant(Eligibility), Constant(Eligible))
+  Derived: HasDecision(Constant(PersonC), Constant(Decline))
+  Derived: HasAttribute(Constant(PersonA), Constant(CreditTier), Constant(Strong))
+  Derived: HasAttribute(Constant(PersonC), Constant(CreditTier), Constant(Weak))
+  Derived: HasAttribute(Constant(PersonB), Constant(CreditTier), Constant(Fair))
+  Derived: HasAttribute(Constant(PersonA), Constant(RepaymentCapacity), Constant(Good))
+  Derived: HasAttribute(Constant(PersonC), Constant(RepaymentCapacity), Constant(Limited))
+  Derived: HasAttribute(Constant(PersonB), Constant(RepaymentCapacity), Constant(Moderate))
+  Derived: HasAttribute(Constant(PersonC), Constant(RiskLevel), Constant(High))
+  Derived: HasAttribute(Constant(PersonA), Constant(RiskLevel), Constant(Low))
+
+--- Cycle 2 ---
+  Derived: HasDecision(Constant(PersonA), Constant(ApproveStandard))
+  Derived: HasDecision(Constant(PersonB), Constant(RequireCosigner))
+  Derived: HasDecision(Constant(PersonB), Constant(ApproveWithCosigner))
+  Derived: HasDecision(Constant(PersonB), Constant(ManualReview))
+
+--- Cycle 3 ---
+
+--- No new facts added. Halting. ---
+
+Forward chaining complete. Final KB size: 33 facts.
+
+================================================================================
+ FINAL DECISIONS
+================================================================================
+
+PersonA:
+  → Decision: ApproveStandard
+
+PersonB:
+  → Decision: RequireCosigner
+  → Decision: ApproveWithCosigner
+  → Decision: ManualReview
+
+PersonC:
+  → Decision: Decline
+
+================================================================================
+ COMPLETE ATTRIBUTE ANALYSIS
+================================================================================
+
+--------------------------------------------------------------------------------
+ PersonA
+--------------------------------------------------------------------------------
+
+Initial Facts:
+  • HasAttribute(Constant(PersonA), Constant(AccreditedSchool), Constant(Yes))
+  • HasAttribute(Constant(PersonA), Constant(DTI), Constant(20))
+  • HasAttribute(Constant(PersonA), Constant(Delinquencies), Constant(None))
+  • HasAttribute(Constant(PersonA), Constant(EmploymentYears), Constant(2))
+  • HasAttribute(Constant(PersonA), Constant(EnrollmentStatus), Constant(FullTime))
+  • HasAttribute(Constant(PersonA), Constant(FICO), Constant(740))
+  • HasAttribute(Constant(PersonA), Constant(LoanAmount), Constant(WithinCOA))
+
+Derived Facts:
+  • HasAttribute(Constant(PersonA), Constant(CreditTier), Constant(Strong))
+  • HasAttribute(Constant(PersonA), Constant(Eligibility), Constant(Eligible))
+  • HasAttribute(Constant(PersonA), Constant(RepaymentCapacity), Constant(Good))
+  • HasAttribute(Constant(PersonA), Constant(RiskLevel), Constant(Low))
+  • HasDecision(Constant(PersonA), Constant(ApproveStandard))
+
+--------------------------------------------------------------------------------
+ PersonB
+--------------------------------------------------------------------------------
+
+Initial Facts:
+  • HasAttribute(Constant(PersonB), Constant(AccreditedSchool), Constant(Yes))
+  • HasAttribute(Constant(PersonB), Constant(Cosigner), Constant(Strong))
+  • HasAttribute(Constant(PersonB), Constant(CreditHistory), Constant(Thin))
+  • HasAttribute(Constant(PersonB), Constant(DTI), Constant(38))
+  • HasAttribute(Constant(PersonB), Constant(EnrollmentStatus), Constant(HalfTime))
+  • HasAttribute(Constant(PersonB), Constant(FICO), Constant(660))
+
+Derived Facts:
+  • HasAttribute(Constant(PersonB), Constant(CreditTier), Constant(Fair))
+  • HasAttribute(Constant(PersonB), Constant(Eligibility), Constant(Eligible))
+  • HasAttribute(Constant(PersonB), Constant(RepaymentCapacity), Constant(Moderate))
+  • HasDecision(Constant(PersonB), Constant(ApproveWithCosigner))
+  • HasDecision(Constant(PersonB), Constant(ManualReview))
+  • HasDecision(Constant(PersonB), Constant(RequireCosigner))
+
+--------------------------------------------------------------------------------
+ PersonC
+--------------------------------------------------------------------------------
+
+Initial Facts:
+  • HasAttribute(Constant(PersonC), Constant(DTI), Constant(55))
+  • HasAttribute(Constant(PersonC), Constant(Delinquency), Constant(RecentSerious))
+  • HasAttribute(Constant(PersonC), Constant(EnrollmentStatus), Constant(NotEnrolled))
+  • HasAttribute(Constant(PersonC), Constant(FICO), Constant(590))
+  • HasAttribute(Constant(PersonC), Constant(LoanAmount), Constant(NearCOAMax))
+
+Derived Facts:
+  • HasAttribute(Constant(PersonC), Constant(CreditTier), Constant(Weak))
+  • HasAttribute(Constant(PersonC), Constant(RepaymentCapacity), Constant(Limited))
+  • HasAttribute(Constant(PersonC), Constant(RiskLevel), Constant(High))
+  • HasDecision(Constant(PersonC), Constant(Decline))
+
+################################################################################
